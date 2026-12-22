@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campak-Campak — Recipes &amp; Community Table</title>
+  <meta name="description" content="Mom's heirloom Malay recipes and dishes shared by friends of the family.">
+  <meta name="theme-color" content="#FAF6F0">
+  <meta property="og:title" content="Campak-Campak — Recipes &amp; Community Table">
+  <meta property="og:description" content="Mom's heirloom Malay recipes and dishes shared by friends of the family.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=block">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/collection.js"></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Campak-Campak home">
+        <span class="brand-word">Campak-Campak</span>
+        <img src="assets/logo.png" alt="" width="28" height="28">
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Recipes</a>
+        <a href="recipe.html?featured">Featured dish</a>
+      </nav>
+      <div class="header-actions">
+        <a href="add.html" class="btn btn-primary"><span class="icon icon-sm" aria-hidden="true">add</span>Share a recipe</a>
+        <button type="button" class="btn btn-outline btn-icon menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+          <span class="icon" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+      <a href="index.html">Recipes</a>
+      <a href="recipe.html?featured">Featured dish</a>
+      <a href="add.html">Share a recipe</a>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <h1 class="sr-only">Campak-Campak recipes</h1>
+    <div class="toolbar">
+      <div class="chip-row" id="filters" role="group" aria-label="Filter recipes"></div>
+      <div class="toolbar-right">
+        <button type="button" class="btn btn-tonal" id="suggest">
+          <span class="icon icon-sm" aria-hidden="true">auto_awesome</span>Suggest me what to cook
+        </button>
+        <label class="search">
+          <span class="sr-only">Search recipes</span>
+          <span class="icon" aria-hidden="true">search</span>
+          <input class="input" type="search" id="search" placeholder="Search dish or cook name…" autocomplete="off">
+        </label>
+      </div>
+    </div>
+
+    <div class="folio">
+      <div class="folio-main" id="collection" aria-live="polite"></div>
+      <aside class="spine" aria-label="Recipe index">
+        <section class="index-box">
+          <h2 class="label-sm">Recipe index</h2>
+          <ul id="recipe-index"></ul>
+        </section>
+        <section class="callout">
+          <h2 class="headline-sm">Add your dish</h2>
+          <p>Open to all visitors. Every guest recipe shows your dish name and <span class="byline">by your name.</span></p>
+          <a href="add.html" class="btn btn-primary btn-sm">Share a recipe</a>
+        </section>
+      </aside>
+    </div>
+
+    <dialog class="sheet" id="suggest-dialog" aria-label="Recipe suggestion">
+      <form method="dialog" style="position:absolute;top:8px;right:8px">
+        <button class="btn btn-icon btn-sm" style="width:32px;background:none" aria-label="Close"><span class="icon" aria-hidden="true">close</span></button>
+      </form>
+      <div class="sheet-body"></div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand"><span class="brand-word">Campak-Campak</span><span>Community</span></p>
+      <button type="button" id="family-auth" class="footer-auth" hidden>Family sign in</button>
+    </div>
+  </footer>
+  <script>
+    // Browsers block JavaScript modules on pages opened by double-click (file://). Explain instead of failing silently.
+    if (location.protocol === "file:") {
+      var b = document.createElement("div");
+      b.setAttribute("role", "alert");
+      b.style.cssText = "position:sticky;top:0;z-index:99;background:#BA1A1A;color:#fff;padding:12px 16px;font:600 14px/20px system-ui,sans-serif;text-align:center";
+      b.textContent = "This page was opened as a file, so its scripts can't run. In Terminal, cd into the project folder, run: python3 -m http.server 8000 — then open http://localhost:8000";
+      document.body.prepend(b);
+    }
+  </script>
+</body>
+</html>

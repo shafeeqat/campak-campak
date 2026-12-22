@@ -1,0 +1,8 @@
+.DS_Store
+.firebase/
+firebase-debug.log
+# Design references (about 35 MB of images): remove this line if you want them in the repo
+template/
+worker/node_modules/
+worker/.dev.vars
+worker/.wrangler/

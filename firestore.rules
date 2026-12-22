@@ -1,0 +1,75 @@
+rules_version = '2';
+
+// Campak-Campak
+// - Anyone can read APPROVED recipes and submit a community recipe, which starts as "pending".
+// - Only family admins (a doc at admins/{uid}) can see pending recipes, approve, feature, edit or delete,
+//   and post as Mom's Kitchen (their recipes may go live straight away).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function str(v, min, max) {
+      return v is string && v.size() >= min && v.size() <= max;
+    }
+
+    function int(v, max) {
+      return v is int && v >= 0 && v <= max;
+    }
+
+    function validRecipe(d) {
+      return d.keys().hasOnly(['title', 'cookName', 'source', 'featured', 'category', 'cuisine', 'spice',
+                               'description', 'servings', 'prepMins', 'cookMins', 'ingredients', 'steps',
+                               'note', 'photo', 'createdAt', 'status', 'approvedAt'])
+        && d.keys().hasAll(['title', 'cookName', 'source', 'category', 'ingredients', 'steps', 'createdAt', 'status'])
+        && d.status in ['pending', 'approved']
+        && (d.get('approvedAt', null) == null || d.approvedAt is timestamp)
+        && str(d.title, 1, 120)
+        && str(d.cookName, 1, 60)
+        && d.source in ['mom', 'community']
+        && d.get('featured', false) is bool
+        && str(d.category, 1, 40)
+        && str(d.get('cuisine', ''), 0, 40)
+        && str(d.get('spice', ''), 0, 40)
+        && str(d.get('description', ''), 0, 300)
+        && str(d.get('note', ''), 0, 1000)
+        && int(d.get('servings', 0), 100)
+        && int(d.get('prepMins', 0), 10000)
+        && int(d.get('cookMins', 0), 10000)
+        && d.ingredients is list && d.ingredients.size() >= 1 && d.ingredients.size() <= 80
+        && d.steps is list && d.steps.size() >= 1 && d.steps.size() <= 40
+        && (d.get('photo', null) == null
+            || (d.photo is string && d.photo.size() <= 700000
+                && (d.photo.matches('^data:image/webp;base64,.*') || d.photo.matches('^data:image/jpeg;base64,.*'))))
+        && d.createdAt is timestamp;
+    }
+
+    match /recipes/{recipeId} {
+      // Visitors only ever see approved recipes; their queries must ask for status == "approved".
+      allow read: if resource.data.status == 'approved' || isAdmin();
+
+      allow create: if validRecipe(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && (isAdmin()
+            || (request.resource.data.source == 'community'
+                && request.resource.data.status == 'pending'
+                && request.resource.data.get('featured', false) == false
+                && request.resource.data.get('approvedAt', null) == null));
+
+      allow update: if isAdmin()
+        && validRecipe(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      allow delete: if isAdmin();
+    }
+
+    match /admins/{uid} {
+      // A signed-in user may check whether they are an admin. Admins are added by hand in the console.
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}
