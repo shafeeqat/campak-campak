@@ -11,6 +11,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/splash-logo.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Campak-Campak">
   <meta property="og:image" content="assets/icon-512.png">
@@ -22,6 +23,34 @@
   <script type="module" src="js/recipe.js"></script>
 </head>
 <body>
+  <!-- Splash screen: shown once per session when the app opens. -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <img class="splash-logo" src="assets/splash-logo.png" alt="" width="160" height="160">
+    <p class="splash-name">Campak-Campak</p>
+    <p class="splash-tagline">tak kuasa.</p>
+  </div>
+  <script>
+    (function () {
+      var splash = document.getElementById("splash");
+      var KEY = "campak:splashed";
+      var seen = false;
+      try { seen = sessionStorage.getItem(KEY); } catch (e) {}
+      if (seen) { splash.remove(); return; }
+      try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+      var start = Date.now(), done = false;
+      function hide(now) {
+        if (done) return;
+        done = true;
+        setTimeout(function () {
+          splash.classList.add("splash-out");
+          setTimeout(function () { splash.remove(); }, 400);
+        }, now ? 0 : Math.max(0, 1200 - (Date.now() - start)));
+      }
+      if (document.readyState === "complete") hide(); else window.addEventListener("load", function () { hide(); });
+      setTimeout(function () { hide(true); }, 2500); // never wait longer than this for slow networks
+      splash.addEventListener("click", function () { hide(true); });
+    })();
+  </script>
   <a class="sr-only" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container">
