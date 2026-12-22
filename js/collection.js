@@ -163,7 +163,7 @@ function emptyKitchen() {
     el("img", { src: "assets/logo.png", alt: "" }),
     el("h2", { class: "headline-lg" }, "The kitchen is quiet for now"),
     el("p", { class: "body-lg" }, "No recipes have been shared yet. Start the collection with a family favourite — every dish carries its cook's name."),
-    el("a", { href: "add.html", class: "btn btn-primary" }, icon("add"), "Share a recipe")
+    el("a", { href: "add.html", class: "btn btn-primary" }, icon("add"), "Submit a recipe")
   );
 }
 

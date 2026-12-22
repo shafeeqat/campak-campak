@@ -274,7 +274,15 @@ p { margin: 0; }
 
 @media (max-width: 480px) {
   .brand-word { font-size: 24px; }
-  .header-actions .btn-primary { height: 32px; padding: 0 10px; font-size: 13px; }
+  /* Narrow phones: "Submit a recipe" becomes a round + so it never covers the logo. */
+  .header-submit { width: 40px; padding: 0; border-radius: 50%; }
+  .header-submit .icon { font-size: 22px; }
+  .header-submit .btn-label { display: none; }
+}
+
+@media (max-width: 340px) {
+  .brand-word { font-size: 21px; }
+  .brand img { width: 20px; height: 20px; }
 }
 
 /* ---------- Chips & badges ---------- */

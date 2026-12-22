@@ -1,0 +1,14 @@
+{
+  "name": "Campak-Campak",
+  "short_name": "Campak-Campak",
+  "description": "Mom's Malay recipes and dishes shared by friends of the family.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FAF6F0",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

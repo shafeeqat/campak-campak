@@ -1,4 +1,4 @@
-// Share a recipe: Petom interview (when the AI helper is on), form, live preview card, photo compression, publish.
+// Submit a recipe: Petom interview (when the AI helper is on), form, live preview card, photo compression, publish.
 import { isConfigured, createRecipe, onAdminChange } from "./firebase.js";
 import { aiEnabled } from "./ai.js";
 import { initPetom } from "./petom.js";
@@ -414,12 +414,12 @@ if (petomOn) {
   });
 } else {
   // No AI helper: plain form, open, no expander.
-  document.getElementById("page-title").textContent = "Share a recipe";
+  document.getElementById("page-title").textContent = "Submit a recipe";
   document.getElementById("page-intro").replaceChildren(
     "Add your family favourite to the community table. Every recipe shows the dish name and ",
     el("span", { class: "byline" }, "by your name.")
   );
-  document.title = "Share a recipe — Campak-Campak";
+  document.title = "Submit a recipe — Campak-Campak";
   detailsPanel.open = true;
   detailsPanel.classList.add("plain");
 }
@@ -494,7 +494,7 @@ function showThankYou(data) {
         "div",
         { class: "sheet-actions", style: "justify-content:center" },
         el("a", { href: "index.html", class: "btn btn-outline" }, "Back to collection"),
-        el("a", { href: "add.html", class: "btn btn-primary" }, "Share another recipe")
+        el("a", { href: "add.html", class: "btn btn-primary" }, "Submit another recipe")
       )
     )
   );

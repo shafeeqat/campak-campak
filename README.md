@@ -7,7 +7,7 @@ It's plain HTML, CSS and JavaScript with no build step. GitHub Pages hosts the s
 ```
 index.html      Recipe collection: featured dish, feed, filters, search, "Suggest me what to cook"
 recipe.html     A single recipe (recipe.html?id=…, or recipe.html?featured)
-add.html        Share a recipe: Interview with Petom (or a plain form when AI is off)
+add.html        Submit a recipe: Interview with Petom (or a plain form when AI is off)
 review.html     Family only: approve or reject recipes visitors have shared
 css/styles.css  Design tokens and styles (from template/campak_campak_design_system.md)
 js/             firebase-config.js (your keys), firebase.js (data), common.js, one script per page
@@ -97,14 +97,14 @@ Anyone can submit a recipe, so the rules also check every field's type and size,
 ## AI features (optional, OpenAI)
 
 With the AI helper connected, **Petom** (the site's makcik) joins in:
-- **"Interview with Petom"** on the Share a recipe page. Petom asks the cook your questions one at a time and fills in the recipe card as they answer, and the cook can check or edit everything under "Recipe card details" before publishing. She never invents ingredients or amounts. The conversation is saved in that browser until they publish or press "Start over".
+- **"Interview with Petom"** on the Submit a recipe page. Petom asks the cook your questions one at a time and fills in the recipe card as they answer, and the cook can check or edit everything under "Recipe card details" before publishing. She never invents ingredients or amounts. The conversation is saved in that browser until they publish or press "Start over".
 - **"Suggest me what to cook"** lets visitors describe a craving. Petom picks up to 3 matching dishes from your recipes and says why each fits.
 
 **Petom's lines:** everything Petom says (greeting, questions, follow-ups, reactions) is written by you in `js/petom-script.js`. The AI only understands the answers, fills in the recipe card and picks your next line. Petom switches on once the greeting and the dish, name, ingredients and steps questions are written; until then the page shows the normal form. After editing the script, redeploy the Worker too (`cd worker && npm run deploy`).
 
 **Petom's picture:** `assets/petom.jpg` (192×192, cropped around her face). To change it, replace that file with another square image; if it's missing she shows as a "P" badge.
 
-Without it, the site works as before: "Share a recipe" is a normal form and "Suggest" picks a random recipe.
+Without it, the site works as before: "Submit a recipe" is a normal form and "Suggest" picks a random recipe.
 
 **Your API key must never be in the website files.** GitHub Pages is public, so anyone could copy the key and use up your credit. The key lives in a small Cloudflare Worker (`worker/`). The site calls the Worker, and the Worker calls OpenAI.
 

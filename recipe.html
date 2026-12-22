@@ -8,7 +8,12 @@
   <meta name="theme-color" content="#FAF6F0">
   <meta property="og:title" content="Recipe — Campak-Campak">
   <meta property="og:description" content="A recipe from the Campak-Campak family kitchen.">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Campak-Campak">
+  <meta property="og:image" content="assets/icon-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
@@ -29,7 +34,7 @@
         <a href="recipe.html?featured">Featured dish</a>
       </nav>
       <div class="header-actions">
-        <a href="add.html" class="btn btn-primary"><span class="icon icon-sm" aria-hidden="true">add</span>Share a recipe</a>
+        <a href="add.html" class="btn btn-primary header-submit" aria-label="Submit a recipe"><span class="icon icon-sm" aria-hidden="true">add</span><span class="btn-label">Submit a recipe</span></a>
         <button type="button" class="btn btn-outline btn-icon menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
           <span class="icon" aria-hidden="true">menu</span>
         </button>
@@ -38,7 +43,7 @@
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
       <a href="index.html">Recipes</a>
       <a href="recipe.html?featured">Featured dish</a>
-      <a href="add.html">Share a recipe</a>
+      <a href="add.html">Submit a recipe</a>
     </nav>
   </header>
 
